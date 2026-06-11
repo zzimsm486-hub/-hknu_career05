@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5주차 실습 — 미래직업세계 변화와 나의 역량</title>
+<style>
+  :root {
+    --navy: #1B3A6B;
+    --navy-light: #2E5499;
+    --gold: #C9A227;
+    --gold-light: #F0D980;
+    --teal: #1A6B5A;
+    --teal-light: #E8F5F0;
+    --light: #F4F6FA;
+    --white: #FFFFFF;
+    --gray: #64748B;
+    --lgray: #E2E8F0;
+    --dark: #1E293B;
+    --red: #C0392B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .app-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-title { color: var(--white); font-size: 15px; font-weight: 600; }
+  .header-sub { color: #8AADDD; font-size: 12px; margin-top: 2px; }
+  .header-week {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── Progress ── */
+  .progress-bar {
+    background: rgba(255,255,255,0.15);
+    height: 3px;
+  }
+  .progress-fill {
+    background: var(--gold);
+    height: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── Step Nav ── */
+  .step-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--lgray);
+  }
+  .step-nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+  }
+  .step-tab {
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .step-tab.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+    font-weight: 600;
+  }
+  .step-tab.done { color: var(--teal); }
+  .step-tab.done .tab-num {
+    background: var(--teal);
+    color: var(--white);
+  }
+  .tab-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--lgray);
+    color: var(--gray);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-tab.active .tab-num {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* ── Main ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+
+  /* ── Section Card ── */
+  .section-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--lgray);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  /* ── STEP 1: 직업 매핑 ── */
+  .job-row {
+    display: grid;
+    grid-template-columns: 36px 1fr 180px 1fr;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 16px;
+  }
+  .job-num {
+    width: 36px; height: 36px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .input-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray);
+    display: block;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+  }
+  input[type="text"], textarea, select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--lgray);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--dark);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(27,58,107,0.08);
+  }
+  textarea { resize: vertical; min-height: 68px; line-height: 1.6; }
+
+  .factor-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.15s;
+    margin: 3px;
+  }
+  .factor-tag:hover { transform: translateY(-1px); }
+  .factor-tag.selected-tag { border-color: currentColor; }
+
+  .factor-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  /* ── STEP 2: 역량 진단 ── */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .comp-item {
+    border: 1.5px solid var(--lgray);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .comp-item:hover { border-color: var(--navy); background: #F8FAFF; }
+  .comp-item.strength {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+  .comp-item.weakness {
+    border-color: var(--red);
+    background: #FFF0EF;
+  }
+  .comp-item.strength .comp-badge { background: var(--teal); color: var(--white); }
+  .comp-item.weakness .comp-badge { background: var(--red); color: var(--white); }
+  .comp-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .comp-desc {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  .comp-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: var(--lgray);
+    color: var(--gray);
+  }
+  .comp-source {
+    font-size: 10px;
+    color: #94A3B8;
+    margin-top: 3px;
+  }
+
+  .select-guide {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: var(--light);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .guide-item { display: flex; align-items: center; gap: 6px; }
+  .guide-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── STEP 3: 개발 계획 ── */
+  .plan-card {
+    border: 1px solid var(--lgray);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .plan-header {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .plan-body { padding: 16px; }
+  .plan-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 12px;
+  }
+  .plan-row:last-child { margin-bottom: 0; }
+  .plan-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray);
+    padding-top: 9px;
+  }
+
+  /* ── STEP 4: 결과 ── */
+  .result-summary {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+  .result-name {
+    font-size: 13px;
+    color: #8AADDD;
+    margin-bottom: 4px;
+  }
+  .result-jobs {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .result-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .result-tag {
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .result-tag.gold { background: var(--gold); color: var(--navy); font-weight: 700; }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .result-box {
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .result-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .result-comp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .result-comp-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .result-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .radar-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0;
+  }
+
+  /* ── Action Buttons ── */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    justify-content: flex-end;
+  }
+  .btn {
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+  }
+  .btn-secondary:hover { background: var(--light); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .btn-gold:hover { background: #B8911F; }
+
+  /* ── Misc ── */
+  .divider { border: none; border-top: 1px solid var(--lgray); margin: 20px 0; }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .info-box {
+    background: #EEF4FF;
+    border-left: 4px solid var(--navy);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .char-count {
+    font-size: 11px;
+    color: var(--gray);
+    text-align: right;
+    margin-top: 3px;
+  }
+  .step-hidden { display: none; }
+
+  .print-btn {
+    background: var(--white);
+    border: 1.5px solid var(--lgray);
+    color: var(--gray);
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .print-btn:hover { border-color: var(--navy); color: var(--navy); }
+
+  @media print {
+    .app-header, .step-nav, .btn-row, .print-btn { display: none !important; }
+    .section-card { box-shadow: none; break-inside: avoid; }
+    body { background: white; }
+  }
+
+  @media (max-width: 640px) {
+    .job-row { grid-template-columns: 36px 1fr; }
+    .job-row .input-group:nth-child(3), .job-row .input-group:nth-child(4) {
+      grid-column: 2;
+    }
+    .comp-grid { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: 1fr; }
+    .step-tab { padding: 10px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">미래직업세계의 변화 — 실습</div>
+      <div class="header-sub">진로선택과 취업준비 | 5주차</div>
+    </div>
+    <div class="header-week">5주차</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width:25%"></div>
+  </div>
+</div>
+
+<div class="step-nav">
+  <div class="step-nav-inner">
+    <button class="step-tab active" onclick="goStep(1)" id="tab1">
+      <span class="tab-num">1</span> 직업 매핑
+    </button>
+    <button class="step-tab" onclick="goStep(2)" id="tab2">
+      <span class="tab-num">2</span> 역량 진단
+    </button>
+    <button class="step-tab" onclick="goStep(3)" id="tab3">
+      <span class="tab-num">3</span> 개발 계획
+    </button>
+    <button class="step-tab" onclick="goStep(4)" id="tab4">
+      <span class="tab-num">4</span> 결과 리포트
+    </button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════════════
+     STEP 1: 관심 직업 + 영향요인 매핑
+══════════════════════════════════════════════ -->
+<div id="step1">
+  <div class="section-card">
+    <div class="section-label">활동 1 · 15분</div>
+    <div class="section-title">나의 관심 직업군과 영향요인 연결 매핑</div>
+    <div class="section-desc">
+      관심 있는 직업 3가지를 적고, 각 직업에 영향을 주는 미래 변화 요인을 선택하세요.<br>
+      그 직업이 앞으로 성장할 이유를 한 문장으로 정리해봅니다.
+    </div>
+
+    <div class="info-box">
+      💡 직업명이 정확하지 않아도 괜찮아요. '비슷한 것', '하고 싶은 것' 이면 충분합니다.
+    </div>
+
+    <!-- Job 1 -->
+    <div class="job-row">
+      <div class="job-num">1</div>
+      <div class="input-group">
+        <label>관심 직업명</label>
+        <input type="text" id="job1" placeholder="예: UX 디자이너, 데이터 분석가, 환경 컨설턴트…" oninput="saveData()">
+      </div>
+      <div class="input-group">
+        <label>주요 영향요인 선택</label>
+        <div class="factor-grid" id="factors1"></div>
+      </div>
+      <div class="input-group">
+        <label>성장 이유 (한 문장)</label>
+        <textarea id="reason1" placeholder="이 직업이 앞으로 성장할 이유는…" rows="3" oninput="countChar(this, 'c1')"></textarea>
+        <div class="char-count" id="c1">0자</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Job 2 -->
+    <div class="job-row">
+      <div class="job-num">2</div>
+      <div class="input-group">
+        <label>관심 직업명</label>
+        <input type="text" id="job2" placeholder="예: 탄소중립 전문가, AI 프롬프트 엔지니어…" oninput="saveData()">
+      </div>
+      <div class="input-group">
+        <label>주요 영향요인 선택</label>
+        <div class="factor-grid" id="factors2"></div>
+      </div>
+      <div class="input-group">
+        <label>성장 이유 (한 문장)</label>
+        <textarea id="reason2" placeholder="이 직업이 앞으로 성장할 이유는…" rows="3" oninput="countChar(this, 'c2')"></textarea>
+        <div class="char-count" id="c2">0자</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Job 3 -->
+    <div class="job-row">
+      <div class="job-num">3</div>
+      <div class="input-group">
+        <label>관심 직업명</label>
+        <input type="text" id="job3" placeholder="예: 시니어 재취업 컨설턴트, 글로벌 로컬라이저…" oninput="saveData()">
+      </div>
+      <div class="input-group">
+        <label>주요 영향요인 선택</label>
+        <div class="factor-grid" id="factors3"></div>
+      </div>
+      <div class="input-group">
+        <label>성장 이유 (한 문장)</label>
+        <textarea id="reason3" placeholder="이 직업이 앞으로 성장할 이유는…" rows="3" oninput="countChar(this, 'c3')"></textarea>
+        <div class="char-count" id="c3">0자</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="goStep(2)">다음 단계로 →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     STEP 2: 미래역량 자기진단
+══════════════════════════════════════════════ -->
+<div id="step2" class="step-hidden">
+  <div class="section-card">
+    <div class="section-label">활동 2 · 15분</div>
+    <div class="section-title">미래역량 자기진단 체크리스트</div>
+    <div class="section-desc">
+      WEF TOP 10과 NCS 직업공통능력 7영역을 바탕으로 정리한 핵심 역량입니다.<br>
+      각 역량 카드를 클릭해서 <strong style="color:var(--teal)">현재 강점</strong>(최대 3개)과 <strong style="color:var(--red)">개발이 필요한 역량</strong>(최대 2개)을 표시하세요.
+    </div>
+
+    <div class="select-guide">
+      <div class="guide-item">
+        <div class="guide-dot" style="background:var(--teal)"></div>
+        <span style="font-size:13px;color:var(--teal);font-weight:600">현재 강점</span>
+        <span style="font-size:12px;color:var(--gray)">최대 3개 — 첫 클릭</span>
+      </div>
+      <div class="guide-item">
+        <div class="guide-dot" style="background:var(--red)"></div>
+        <span style="font-size:13px;color:var(--red);font-weight:600">개발 필요</span>
+        <span style="font-size:12px;color:var(--gray)">최대 2개 — 두 번째 클릭</span>
+      </div>
+      <div class="guide-item">
+        <div class="guide-dot" style="background:var(--lgray)"></div>
+        <span style="font-size:13px;color:var(--gray)">선택 해제 — 세 번째 클릭</span>
+      </div>
+    </div>
+
+    <div class="comp-grid" id="compGrid"></div>
+
+    <div id="selectionStatus" style="margin-top:16px;padding:12px 16px;background:var(--light);border-radius:8px;font-size:13px;color:var(--gray);display:flex;gap:24px;">
+      <span>💪 강점 선택: <strong id="strengthCount" style="color:var(--teal)">0</strong> / 3개</span>
+      <span>📌 개발 필요: <strong id="weaknessCount" style="color:var(--red)">0</strong> / 2개</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(1)">← 이전</button>
+      <button class="btn btn-primary" onclick="goStep(3)">다음 단계로 →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     STEP 3: 역량 개발 계획
+══════════════════════════════════════════════ -->
+<div id="step3" class="step-hidden">
+  <div class="section-card">
+    <div class="section-label">활동 2 · 계속</div>
+    <div class="section-title">나의 역량 개발 계획</div>
+    <div class="section-desc">
+      앞서 선택한 <strong style="color:var(--red)">'개발이 필요한 역량'</strong>에 대한 구체적 실천 계획을 세워봅니다.<br>
+      '열심히 하겠다'가 아닌, <strong>언제, 무엇을, 얼마나</strong> 할지 구체적으로 작성하세요.
+    </div>
+
+    <div id="planCards"></div>
+
+    <div class="plan-card" style="border-color: var(--gold)">
+      <div class="plan-header" style="background: #FFF8E8; color: var(--gold)">
+        ✦ 추가 메모
+      </div>
+      <div class="plan-body">
+        <textarea id="extraNote" placeholder="오늘 수업에서 느낀 점, 추가로 하고 싶은 말을 자유롭게 적어보세요." rows="4" oninput="saveData()"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(2)">← 이전</button>
+      <button class="btn btn-gold" onclick="goStep(4)">결과 리포트 보기 →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     STEP 4: 결과 리포트
+══════════════════════════════════════════════ -->
+<div id="step4" class="step-hidden">
+
+  <div class="result-summary" id="resultSummary">
+    <div class="result-name">나의 관심 직업</div>
+    <div class="result-jobs" id="resultJobs">—</div>
+    <div class="result-tags" id="resultFactorTags"></div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-box" style="background:var(--teal-light); border:1px solid #A8DFD0;">
+      <div class="result-box-title" style="color:var(--teal)">💪 나의 현재 강점 역량</div>
+      <div class="result-comp-list" id="strengthList"></div>
+    </div>
+    <div class="result-box" style="background:#FFF0EF; border:1px solid #FFBAB6;">
+      <div class="result-box-title" style="color:var(--red)">📌 우선 개발 역량</div>
+      <div class="result-comp-list" id="weaknessList"></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-label">나의 개발 계획 요약</div>
+    <div class="section-title" style="font-size:16px;margin-bottom:16px">구체적 실천 계획</div>
+    <div id="planSummary"></div>
+  </div>
+
+  <div class="section-card" style="background:var(--navy); color:var(--white)">
+    <div class="section-label" style="color:var(--gold)">오늘 수업의 핵심 메시지</div>
+    <div style="font-size:17px;font-weight:600;margin-bottom:10px;line-height:1.5">
+      미래직업세계의 변화를 알고,<br>나에게 필요한 역량을 준비하는 것이 진로설계의 시작입니다.
+    </div>
+    <div style="font-size:13px;color:#8AADDD;line-height:1.7">
+      강점 역량은 더 날카롭게 갈고, 개발이 필요한 역량은 작은 행동부터 시작하세요.<br>
+      진로는 한 번의 선택이 아니라 매일의 작은 실천으로 만들어집니다.
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-top:8px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+    <button class="print-btn" onclick="window.print()">
+      🖨 인쇄 / PDF 저장
+    </button>
+    <div style="display:flex;gap:12px;">
+      <button class="btn btn-secondary" onclick="goStep(3)">← 수정하기</button>
+      <button class="btn btn-primary" onclick="resetAll()">처음부터 다시</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+const FACTORS = [
+  { id:'tech',   label:'기술혁신',      color:'#1B3A6B', bg:'#E8EEF8' },
+  { id:'pop',    label:'인구구조',      color:'#1A6B5A', bg:'#E8F5F0' },
+  { id:'eco',    label:'기후·환경',     color:'#2E7D32', bg:'#E8F5E9' },
+  { id:'global', label:'세계화',        color:'#1565C0', bg:'#E3F2FD' },
+  { id:'value',  label:'노동가치관',    color:'#6A1B9A', bg:'#F3E5F5' },
+];
+
+const COMPETENCIES = [
+  { id:'c1',  name:'분석적 사고·문제해결',  desc:'복잡한 문제를 논리적으로 분석하고 해결책을 도출하는 능력', source:'WEF 1위 · NCS 문제해결능력' },
+  { id:'c2',  name:'디지털·AI 활용',       desc:'디지털 도구와 AI를 효과적으로 활용하는 능력', source:'WEF · NCS 디지털능력(NEW)' },
+  { id:'c3',  name:'능동적 학습·자기개발', desc:'스스로 학습 목표를 설정하고 지속적으로 성장하는 태도', source:'WEF 2위 · NCS 자기관리능력' },
+  { id:'c4',  name:'창의성·혁신',          desc:'기존 방식에서 벗어나 새로운 아이디어를 창출하는 능력', source:'WEF 5위 · 한국고용정보원' },
+  { id:'c5',  name:'협업·팀워크',          desc:'다양한 구성원과 효과적으로 협력하는 능력', source:'WEF · NCS 대인관계능력' },
+  { id:'c6',  name:'의사소통',             desc:'명확하고 효과적으로 생각을 전달하고 경청하는 능력', source:'NCS 의사소통능력' },
+  { id:'c7',  name:'감성지능·공감',        desc:'자신과 타인의 감정을 이해하고 관계를 유지하는 능력', source:'WEF 6위' },
+  { id:'c8',  name:'유연성·적응력',        desc:'변화하는 환경에 빠르게 적응하는 능력', source:'WEF 10위' },
+  { id:'c9',  name:'수리·데이터 활용',     desc:'수치 데이터를 해석하고 의사결정에 활용하는 능력', source:'NCS 수리능력' },
+  { id:'c10', name:'글로벌·문화 이해',     desc:'다양한 문화를 이해하고 글로벌 환경에서 협업하는 능력', source:'한국고용정보원' },
+  { id:'c11', name:'직업윤리·사회적 책임', desc:'직업인으로서 윤리적 판단과 사회적 책임을 다하는 태도', source:'NCS 직업윤리' },
+  { id:'c12', name:'리더십·영향력',        desc:'목표를 향해 팀을 이끌고 긍정적 영향을 미치는 능력', source:'WEF 7위 · NCS 대인관계' },
+];
+
+let state = {
+  selectedFactors: { 1: [], 2: [], 3: [] },
+  compStates: {},
+  plans: {},
+  extraNote: ''
+};
+
+function init() {
+  COMPETENCIES.forEach(c => { state.compStates[c.id] = 0; });
+  renderFactors();
+  renderComps();
+  loadData();
+}
+
+function renderFactors() {
+  [1,2,3].forEach(n => {
+    const el = document.getElementById('factors' + n);
+    el.innerHTML = FACTORS.map(f => `
+      <button class="factor-tag" id="ft${n}_${f.id}"
+        style="background:${f.bg};color:${f.color}"
+        onclick="toggleFactor(${n},'${f.id}')">
+        ${f.label}
+      </button>
+    `).join('');
+  });
+}
+
+function toggleFactor(jobNum, factorId) {
+  const arr = state.selectedFactors[jobNum];
+  const idx = arr.indexOf(factorId);
+  if (idx === -1) arr.push(factorId);
+  else arr.splice(idx, 1);
+  updateFactorUI(jobNum);
+  saveData();
+}
+
+function updateFactorUI(jobNum) {
+  FACTORS.forEach(f => {
+    const btn = document.getElementById('ft' + jobNum + '_' + f.id);
+    if (!btn) return;
+    const sel = state.selectedFactors[jobNum].includes(f.id);
+    btn.classList.toggle('selected-tag', sel);
+    btn.style.fontWeight = sel ? '700' : '600';
+    btn.style.boxShadow = sel ? `0 0 0 2px ${f.color}` : 'none';
+  });
+}
+
+function renderComps() {
+  const grid = document.getElementById('compGrid');
+  grid.innerHTML = COMPETENCIES.map(c => `
+    <div class="comp-item" id="comp_${c.id}" onclick="toggleComp('${c.id}')">
+      <div class="comp-badge" id="badge_${c.id}">미선택</div>
+      <div class="comp-name">${c.name}</div>
+      <div class="comp-desc">${c.desc}</div>
+      <div class="comp-source">${c.source}</div>
+    </div>
+  `).join('');
+}
+
+function toggleComp(id) {
+  const cur = state.compStates[id];
+  const sCount = Object.values(state.compStates).filter(v=>v===1).length;
+  const wCount = Object.values(state.compStates).filter(v=>v===2).length;
+
+  if (cur === 0) {
+    if (sCount >= 3) { alert('현재 강점은 최대 3개까지 선택할 수 있어요!'); return; }
+    state.compStates[id] = 1;
+  } else if (cur === 1) {
+    if (wCount >= 2) { alert('개발 필요 역량은 최대 2개까지 선택할 수 있어요!'); return; }
+    state.compStates[id] = 2;
+  } else {
+    state.compStates[id] = 0;
+  }
+  updateCompUI(id);
+  updateSelectionStatus();
+  updatePlanCards();
+  saveData();
+}
+
+function updateCompUI(id) {
+  const item = document.getElementById('comp_' + id);
+  const badge = document.getElementById('badge_' + id);
+  const v = state.compStates[id];
+  item.classList.remove('strength', 'weakness');
+  if (v === 1) { item.classList.add('strength'); badge.textContent = '💪 강점'; }
+  else if (v === 2) { item.classList.add('weakness'); badge.textContent = '📌 개발 필요'; }
+  else { badge.textContent = '미선택'; }
+}
+
+function updateSelectionStatus() {
+  const s = Object.values(state.compStates).filter(v=>v===1).length;
+  const w = Object.values(state.compStates).filter(v=>v===2).length;
+  document.getElementById('strengthCount').textContent = s;
+  document.getElementById('weaknessCount').textContent = w;
+}
+
+function updatePlanCards() {
+  const weakIds = COMPETENCIES.filter(c => state.compStates[c.id] === 2);
+  const container = document.getElementById('planCards');
+  container.innerHTML = weakIds.length === 0
+    ? '<div style="padding:20px;text-align:center;color:var(--gray);font-size:14px">2단계에서 개발이 필요한 역량을 선택해주세요.</div>'
+    : weakIds.map((c, i) => `
+      <div class="plan-card" style="border-color: var(--red)">
+        <div class="plan-header" style="background:#FFF0EF;color:var(--red)">
+          📌 개발 역량 ${i+1}: ${c.name}
+        </div>
+        <div class="plan-body">
+          <div class="plan-row">
+            <div class="plan-label">구체적 실천 방법</div>
+            <div>
+              <input type="text" id="plan_method_${c.id}"
+                placeholder="예: 매주 화요일 유튜브 강의 30분 시청"
+                value="${state.plans[c.id]?.method || ''}"
+                oninput="savePlan('${c.id}')">
+            </div>
+          </div>
+          <div class="plan-row">
+            <div class="plan-label">시작 시점</div>
+            <div>
+              <input type="text" id="plan_when_${c.id}"
+                placeholder="예: 이번 주 월요일부터"
+                value="${state.plans[c.id]?.when || ''}"
+                oninput="savePlan('${c.id}')">
+            </div>
+          </div>
+          <div class="plan-row">
+            <div class="plan-label">3개월 후 목표</div>
+            <div>
+              <input type="text" id="plan_goal_${c.id}"
+                placeholder="예: 데이터 분석 입문 강의 1개 완료"
+                value="${state.plans[c.id]?.goal || ''}"
+                oninput="savePlan('${c.id}')">
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+}
+
+function savePlan(id) {
+  const m = document.getElementById('plan_method_' + id);
+  const w = document.getElementById('plan_when_' + id);
+  const g = document.getElementById('plan_goal_' + id);
+  if (!state.plans[id]) state.plans[id] = {};
+  if (m) state.plans[id].method = m.value;
+  if (w) state.plans[id].when = w.value;
+  if (g) state.plans[id].goal = g.value;
+  saveData();
+}
+
+function countChar(el, counterId) {
+  document.getElementById(counterId).textContent = el.value.length + '자';
+}
+
+function goStep(n) {
+  [1,2,3,4].forEach(i => {
+    document.getElementById('step' + i).classList.toggle('step-hidden', i !== n);
+    const tab = document.getElementById('tab' + i);
+    tab.classList.remove('active', 'done');
+    if (i === n) tab.classList.add('active');
+    else if (i < n) tab.classList.add('done');
+  });
+  document.getElementById('progressFill').style.width = (n * 25) + '%';
+  if (n === 4) buildReport();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildReport() {
+  const jobs = [1,2,3].map(n => document.getElementById('job'+n)?.value).filter(Boolean);
+  document.getElementById('resultJobs').textContent = jobs.length ? jobs.join('  ·  ') : '(직업을 입력해주세요)';
+
+  const allFactors = new Set();
+  [1,2,3].forEach(n => state.selectedFactors[n].forEach(f => allFactors.add(f)));
+  const tagsEl = document.getElementById('resultFactorTags');
+  tagsEl.innerHTML = [...allFactors].map(fid => {
+    const f = FACTORS.find(x => x.id === fid);
+    return f ? `<span class="result-tag" style="background:${f.bg};color:${f.color}">${f.label}</span>` : '';
+  }).join('') || '<span class="result-tag">영향요인을 선택해주세요</span>';
+
+  const strengths = COMPETENCIES.filter(c => state.compStates[c.id] === 1);
+  const weaknesses = COMPETENCIES.filter(c => state.compStates[c.id] === 2);
+
+  document.getElementById('strengthList').innerHTML = strengths.length
+    ? strengths.map(c => `<div class="result-comp-item"><div class="result-dot" style="background:var(--teal)"></div>${c.name}</div>`).join('')
+    : '<div style="color:var(--gray);font-size:13px">강점 역량을 선택해주세요</div>';
+
+  document.getElementById('weaknessList').innerHTML = weaknesses.length
+    ? weaknesses.map(c => `<div class="result-comp-item"><div class="result-dot" style="background:var(--red)"></div>${c.name}</div>`).join('')
+    : '<div style="color:var(--gray);font-size:13px">개발 필요 역량을 선택해주세요</div>';
+
+  const planEl = document.getElementById('planSummary');
+  planEl.innerHTML = weaknesses.length ? weaknesses.map(c => {
+    const p = state.plans[c.id] || {};
+    return `
+      <div style="padding:14px 0;border-bottom:1px solid var(--lgray)">
+        <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px">📌 ${c.name}</div>
+        <div style="display:grid;grid-template-columns:90px 1fr;gap:6px;font-size:13px;">
+          <span style="color:var(--gray)">실천 방법</span><span>${p.method || '—'}</span>
+          <span style="color:var(--gray)">시작 시점</span><span>${p.when || '—'}</span>
+          <span style="color:var(--gray)">3개월 목표</span><span>${p.goal || '—'}</span>
+        </div>
+      </div>`;
+  }).join('') + (state.extraNote ? `<div style="padding:14px 0;font-size:13px;color:var(--gray)">${state.extraNote}</div>` : '')
+    : '<div style="color:var(--gray);font-size:13px;padding:12px 0">개발 계획을 입력해주세요</div>';
+}
+
+function saveData() {
+  state.extraNote = document.getElementById('extraNote')?.value || '';
+  [1,2,3].forEach(n => {
+    const j = document.getElementById('job'+n);
+    const r = document.getElementById('reason'+n);
+    if (j) state['job'+n] = j.value;
+    if (r) state['reason'+n] = r.value;
+  });
+  try { localStorage.setItem('week5_practice', JSON.stringify(state)); } catch(e) {}
+}
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem('week5_practice');
+    if (!saved) return;
+    const d = JSON.parse(saved);
+    if (d.selectedFactors) state.selectedFactors = d.selectedFactors;
+    if (d.compStates) state.compStates = d.compStates;
+    if (d.plans) state.plans = d.plans;
+    if (d.extraNote) state.extraNote = d.extraNote;
+    [1,2,3].forEach(n => {
+      const jEl = document.getElementById('job'+n);
+      const rEl = document.getElementById('reason'+n);
+      if (jEl && d['job'+n]) { jEl.value = d['job'+n]; }
+      if (rEl && d['reason'+n]) { rEl.value = d['reason'+n]; countChar(rEl, 'c'+n); }
+      updateFactorUI(n);
+    });
+    COMPETENCIES.forEach(c => updateCompUI(c.id));
+    updateSelectionStatus();
+  } catch(e) {}
+}
+
+function resetAll() {
+  if (!confirm('모든 입력 내용이 삭제됩니다. 처음부터 다시 시작할까요?')) return;
+  try { localStorage.removeItem('week5_practice'); } catch(e) {}
+  location.reload();
+}
+
+init();
+</script>
+</body>
+</html>
